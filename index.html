@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zumbi dos Palmares: Ícone da Resistência</title>
+    <!-- Carregamento do Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d; /* Fundo muito escuro */
+            color: #f0f0f0; /* Texto claro */
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .active-tab {
+            background-color: #E2B04E !important; /* Dourado/Bronze para destaque */
+            color: #1a1a1a !important;
+            font-weight: 700;
+            border-radius: 0.5rem;
+        }
+        /* Efeito de sombreamento sutil para cartões */
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.25);
+        }
+        .answer-option {
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .answer-option:hover:not(.selected) {
+            background-color: #2a2a2a;
+        }
+        .selected {
+            border: 2px solid #E2B04E;
+            background-color: #22221c;
+        }
+        .correct-answer {
+            background-color: #4CAF50; /* Verde */
+            color: white;
+            border: 2px solid #4CAF50;
+        }
+        .incorrect-answer {
+            background-color: #F44336; /* Vermelho */
+            color: white;
+            border: 2px solid #F44336;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container Principal -->
+    <div class="min-h-screen flex flex-col items-center p-4 sm:p-8">
+
+        <!-- Header e Título Principal -->
+        <header class="w-full max-w-4xl text-center mb-10 mt-4">
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-[#E2B04E] tracking-tight">
+                ZUMBI DOS PALMARES
+            </h1>
+            <p class="mt-2 text-xl sm:text-2xl font-light text-gray-300">
+                Símbolo de Resistência Negra no Brasil
+            </p>
+            <div class="h-1 bg-[#E2B04E] w-24 mx-auto mt-4 rounded-full"></div>
+        </header>
+
+        <!-- Card Principal (Conteúdo Interativo) -->
+        <main class="w-full max-w-5xl bg-[#1a1a1a] p-6 sm:p-10 rounded-xl card-shadow border border-[#333333]">
+
+            <!-- Área de Botões/Abas -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-8 justify-center border-b border-[#333333] pb-4">
+                <button id="tab-vida" class="tab-button p-3 rounded-lg bg-[#333333] hover:bg-gray-700 text-gray-300 text-lg active-tab" onclick="showTab('vida')">
+                    Vida e Ascensão
+                </button>
+                <button id="tab-quilombo" class="tab-button p-3 rounded-lg bg-[#333333] hover:bg-gray-700 text-gray-300 text-lg" onclick="showTab('quilombo')">
+                    Quilombo dos Palmares
+                </button>
+                <button id="tab-legado" class="tab-button p-3 rounded-lg bg-[#333333] hover:bg-gray-700 text-gray-300 text-lg" onclick="showTab('legado')">
+                    Legado e Memória
+                </button>
+                <button id="tab-quiz" class="tab-button p-3 rounded-lg bg-[#333333] hover:bg-gray-700 text-gray-300 text-lg" onclick="showTab('quiz')">
+                    Quiz (10 Perguntas)
+                </button>
+            </div>
+
+            <!-- Área de Conteúdo -->
+            <div id="content-container">
+
+                <!-- 1. Conteúdo: Vida e Ascensão -->
+                <section id="content-vida" class="tab-content">
+                    <div class="space-y-6">
+                        <h2 class="text-3xl font-bold text-[#E2B04E] mb-4">A Jornada do Guerreiro</h2>
+                        <p class="text-gray-400 leading-relaxed">
+                            Zumbi, nascido livre por volta de 1655 no Quilombo dos Palmares, foi um dos maiores líderes da resistência negra no Brasil colonial. Ainda criança, foi capturado e entregue a um missionário português, Padre António Melo, onde aprendeu a ler e escrever. Aos 15 anos de idade, ele fugiu para retornar ao Quilombo, o vasto e duradouro refúgio de escravizados fugidos localizado na Serra da Barriga.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Seu retorno marcou o início de sua ascensão militar. Ele demonstrou grande habilidade como estrategista, liderando os quilombolas e destacando-se nas batalhas contra as expedições coloniais. Zumbi tornou-se o último chefe de Palmares, liderando a luta pela liberdade que desafiou o sistema escravocrata até sua morte em 20 de novembro de 1695.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 2. Conteúdo: Quilombo dos Palmares -->
+                <section id="content-quilombo" class="tab-content hidden">
+                    <h2 class="text-3xl font-bold text-[#E2B04E] mb-8 text-center">A República Negra da Liberdade</h2>
+                    <div class="space-y-8">
+                        <!-- Conteúdo 1: Origem e Estrutura -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-200 mb-2">Origem e Estrutura</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                Surgido no final do século XVI, o Quilombo dos Palmares era o mais vasto e duradouro refúgio de pessoas escravizadas que fugiam dos engenhos. Formado por milhares de quilombolas, Palmares não era apenas um esconderijo, mas uma nação organizada com sistema político, agrícola e militar.
+                            </p>
+                            <p class="text-gray-400 leading-relaxed mt-2">
+                                O quilombo resistiu por quase um século a sucessivas expedições portuguesas e holandesas, abrangendo uma área equivalente a Portugal e sendo composto por diversos povoados (mocambos).
+                            </p>
+                        </div>
+                        
+                        <!-- Conteúdo 2: A Luta pela Liberdade -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-200 mb-2">A Luta pela Liberdade</h3>
+                            <p class="text-gray-400 mb-4 leading-relaxed">
+                                Palmares foi liderado por figuras históricas como Ganga Zumba e, posteriormente, Zumbi, tornando-se o principal símbolo de luta contra a estrutura escravista no Brasil colonial. Zumbi, ao assumir o comando em 1680, rejeitou qualquer acordo de paz que não garantisse a liberdade incondicional de todos os negros.
+                            </p>
+                            <p class="text-gray-400 leading-relaxed">
+                                Apesar de ter sido destruído em 1694 pelas forças coloniais, sua história de insubmissão e as táticas de guerrilha eficazes permanecem como uma referência de resistência e afirmação da identidade negra.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Conteúdo: Legado e Memória -->
+                <section id="content-legado" class="tab-content hidden">
+                    <h2 class="text-3xl font-bold text-[#E2B04E] mb-6 text-center">A Eternidade de um Símbolo</h2>
+                    <div class="space-y-6 text-gray-400">
+                        <p class="leading-relaxed">
+                            Zumbi foi assassinado em 20 de novembro de 1695, após a destruição final de Palmares pelas forças do bandeirante Domingos Jorge Velho. Sua cabeça foi cortada e exposta em praça pública em Recife, com o objetivo de desmentir a lenda de sua imortalidade e intimidar a população escravizada.
+                        </p>
+                        <div class="p-6 bg-[#333333] rounded-lg border-l-4 border-[#E2B04E]">
+                            <h3 class="text-2xl font-semibold text-gray-200 mb-2">O Dia da Consciência Negra</h3>
+                            <!-- LINHA ATUALIZADA: Sem negrito (**) no texto -->
+                            <p class="font-light text-gray-300">
+                                O dia de sua morte, 20 de novembro, é hoje celebrado no Brasil como o Dia Nacional da Consciência Negra, um feriado de profunda reflexão sobre a história, a cultura e a luta dos afro-brasileiros.
+                            </p>
+                        </div>
+                        <p class="leading-relaxed">
+                            O legado de Zumbi transcendeu o tempo, representando a luta universal pela liberdade e a dignidade humana. Ele é reconhecido como um herói nacional, uma personificação da resistência contra o opressor e um pilar na construção da identidade brasileira.
+                        </p>
+                    </div>
+                </section>
+                
+                <!-- 4. Conteúdo: Quiz (Novo) -->
+                <section id="content-quiz" class="tab-content hidden">
+                    <!-- Título atualizado aqui -->
+                    <h2 class="text-3xl font-bold text-[#E2B04E] mb-6 text-center">Quiz sobre Zumbi dos Palmares</h2>
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- Conteúdo do Quiz será renderizado aqui -->
+                        <div id="quiz-question-area">
+                            <h3 id="question-number" class="text-xl font-bold text-gray-300 mb-4"></h3>
+                            <p id="question-text" class="text-2xl font-semibold text-white mb-6"></p>
+                            <div id="answer-options" class="space-y-3">
+                                <!-- Opções de resposta aqui -->
+                            </div>
+                            <div id="quiz-hint" class="mt-6 p-3 bg-[#333333] rounded-lg text-sm text-gray-400 hidden">
+                                <span class="font-bold text-[#E2B04E]">Dica:</span> <span id="hint-text"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Botões de Navegação e Ações -->
+                        <div class="flex justify-between items-center pt-6 border-t border-[#333333]">
+                            <button id="hint-button" onclick="toggleHint()" class="px-4 py-2 rounded-lg bg-gray-600 text-white font-medium hover:bg-gray-700 transition">
+                                Mostrar Dica
+                            </button>
+                            <button id="next-button" onclick="nextQuestion()" class="px-6 py-3 rounded-lg bg-[#E2B04E] text-black font-bold hover:bg-yellow-500 transition shadow-lg" disabled>
+                                Próxima Pergunta
+                            </button>
+                        </div>
+
+                        <!-- Área de Resultados (Oculta inicialmente) -->
+                        <div id="quiz-results" class="hidden text-center p-8 bg-[#111111] rounded-xl card-shadow mt-10">
+                            <h3 class="text-4xl font-extrabold text-[#E2B04E] mb-4">Resultado Final</h3>
+                            <p id="score-text" class="text-3xl font-bold text-white mb-6"></p>
+                            <button onclick="startQuiz()" class="px-6 py-3 rounded-lg bg-[#E2B04E] text-black font-bold hover:bg-yellow-500 transition shadow-lg mt-4">
+                                Recomeçar Quiz
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="w-full max-w-4xl text-center mt-10 p-4 text-gray-500 text-sm">
+            <p>&copy; Portfólio 1 TDS A | Zumbi dos Palmares</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Variáveis globais (simuladas)
+        const apiKey = "";
+        const ttsModel = 'gemini-2.5-flash-preview-tts';
+        
+        // ==========================================================
+        // DADOS DO QUIZ (10 PERGUNTAS SOBRE ZUMBI DOS PALMARES)
+        // ==========================================================
+
+        const quizData = [
+            {
+                questionNumber: 1,
+                question: "Onde Zumbi nasceu e para quem foi entregue quando criança após ser capturado?",
+                imageUrl: "",
+                hint: "Lembre-se que ele nasceu livre dentro do Quilombo, mas foi tirado de lá cedo por uma figura religiosa.",
+                answerOptions: [
+                    { text: "Salvador, Bahia; Governador.", rationale: "Zumbi não nasceu na Bahia nem foi entregue diretamente ao Governador, mas sim no Quilombo.", isCorrect: false },
+                    { text: "Quilombo dos Palmares; Padre António Melo.", rationale: "Zumbi nasceu livre no Quilombo e foi entregue ao Padre António Melo após ser capturado.", isCorrect: true },
+                    { text: "Engenho de açúcar; Capitão do Mato.", rationale: "Zumbi não nasceu em um engenho e um capitão do mato seria responsável pela recaptura, não pela custódia inicial.", isCorrect: false },
+                    { text: "Angola; traficante de escravos.", rationale: "Zumbi nasceu no Brasil, dentro do Quilombo, não na África.", isCorrect: false }
+                ]
+            },
+            {
+                questionNumber: 2,
+                question: "Com quantos anos Zumbi fugiu para retornar ao Quilombo dos Palmares?",
+                imageUrl: "",
+                hint: "O evento marcou sua transição da infância/adolescência para a vida de guerreiro, voltando ao local de seu nascimento.",
+                answerOptions: [
+                    { text: "10 anos.", rationale: "Embora capturado criança, a fuga ocorreu mais tarde, na adolescência.", isCorrect: false },
+                    { text: "15 anos.", rationale: "Aos 15 anos, Zumbi fugiu da custódia do padre e retornou ao Quilombo, onde se tornou líder militar.", isCorrect: true },
+                    { text: "20 anos.", rationale: "Aos 20 anos Zumbi já estava ativo na liderança militar do Quilombo.", isCorrect: false },
+                    { text: "25 anos.", rationale: "Nessa idade ele já era uma figura consolidada na resistência de Palmares.", isCorrect: false }
+                ]
+            },
+            {
+                questionNumber: 3,
+                question: "O Quilombo dos Palmares estava localizado principalmente em qual região do Brasil colonial?",
+                imageUrl: "",
+                hint: "Pense na localização dos engenhos de açúcar mais próximos no Nordeste, onde a fuga de escravizados era mais intensa.",
+                answerOptions: [
+                    { text: "Recôncavo Baiano.", rationale: "Embora importante, o Recôncavo Baiano não foi o principal local do Quilombo dos Palmares.", isCorrect: false },
+                    { text: "Serra da Barriga, na Capitania de Pernambuco (atual Alagoas).", rationale: "A Serra da Barriga, na antiga Capitania de Pernambuco, é reconhecida como o coração de Palmares.", isCorrect: true },
+                    { text: "Vale do Paraíba.", rationale: "Essa região não era o foco principal da formação de grandes quilombos no século XVII.", isCorrect: false },
+                    { text: "Minas Gerais.", rationale: "Minas Gerais tornou-se importante para quilombos no século XVIII, ligados à mineração, não a Palmares.", isCorrect: false }
+                ]
+            },
+            {
+                questionNumber: 4,
+                question: "Quem foi o líder de Palmares que antecedeu Zumbi, conhecido por ter negociado um acordo de paz com os portugueses?",
+                imageUrl: "",
+                hint: "O predecessor era tio de Zumbi e defendia a paz condicional, uma visão que Zumbi não compartilhava.",
+                answerOptions: [
+                    { text: "Acotirene.", rationale: "Acotirene foi um líder importante de Palmares, mas Ganga Zumba foi o tio e predecessor de Zumbi que negociou a paz.", isCorrect: false },
+                    { text: "Ganga Zumba.", rationale: "Ganga Zumba foi o líder anterior a Zumbi, que aceitou um acordo com Portugal que Zumbi rejeitou.", isCorrect: true },
+                    { text: "Calabar.", rationale: "Calabar foi um líder que lutou contra o domínio português, mas não estava ligado a Palmares.", isCorrect: false },
+                    { text: "Dandara.", rationale: "Dandara foi uma figura guerreira central em Palmares, mas Ganga Zumba era o chefe supremo na época.", isCorrect: false }
+                ]
+            },
+            {
+                questionNumber: 5,
+                question: "Qual bandeirante liderou a expedição que resultou na destruição final de Palmares e na captura de Zumbi?",
+                imageUrl: "",
+                hint: "O nome dele está ligado à 'caça ao índio e ao negro' e é uma figura controversa na história colonial.",
+                answerOptions: [
+                    { text: "Antônio Raposo Tavares.", rationale: "Raposo Tavares foi um bandeirante proeminente, mas Domingos Jorge Velho liderou o ataque final a Palmares.", isCorrect: false },
+                    { text: "Fernão Dias.", rationale: "Fernão Dias atuou principalmente na busca por pedras preciosas, não contra Palmares.", isCorrect: false },
+                    { text: "Bartolomeu Bueno da Silva.", rationale: "Bartolomeu Bueno da Silva (o Anhanguera) atuou mais ao sul.", isCorrect: false },
+                    { text: "Domingos Jorge Velho.", rationale: "Domingos Jorge Velho foi o bandeirante responsável por liderar o cerco e a destruição do Quilombo em 1694.", isCorrect: true }
+                ]
+            },
+            {
+                questionNumber: 6,
+                question: "Qual é a data da morte de Zumbi dos Palmares, atualmente celebrada como o Dia da Consciência Negra?",
+                imageUrl: "",
+                hint: "O mês e o ano estão diretamente relacionados à queda da maior resistência do período colonial, no final do século XVII.",
+                answerOptions: [
+                    { text: "13 de Maio de 1888.", rationale: "Essa é a data da abolição da escravatura, não da morte de Zumbi.", isCorrect: false },
+                    { text: "7 de Setembro de 1822.", rationale: "Essa é a data da Independência do Brasil.", isCorrect: false },
+                    { text: "25 de Julho de 1695.", rationale: "Zumbi morreu no final do ano, e não em julho.", isCorrect: false },
+                    { text: "20 de Novembro de 1695.", rationale: "20 de novembro é o dia em que Zumbi foi morto, e hoje é o Dia Nacional da Consciência Negra.", isCorrect: true }
+                ]
+            },
+            {
+                questionNumber: 7,
+                question: "Qual foi a principal condição de Zumbi que o fez rejeitar o Tratado de Caimbé, proposto pelos portugueses a Ganga Zumba?",
+                imageUrl: "",
+                hint: "Zumbi defendia a liberdade completa, indo além das condições oferecidas que eram limitadas.",
+                answerOptions: [
+                    { text: "A recusa em ceder terras aos portugueses.", rationale: "Embora terras fossem importantes, o foco principal de Zumbi era a liberdade das pessoas.", isCorrect: false },
+                    { text: "A não garantia de liberdade para todos os negros, incluindo os nascidos fora de Palmares.", rationale: "Zumbi rejeitou o tratado porque ele só libertava os quilombolas de Palmares, exigindo a devolução dos escravizados fugidos de fora.", isCorrect: true },
+                    { text: "A exigência de que Ganga Zumba permanecesse como líder.", rationale: "A liderança não era a questão central, mas sim a liberdade incondicional.", isCorrect: false },
+                    { text: "A necessidade de auxílio militar holandês.", rationale: "Não havia negociação de auxílio holandês no tratado.", isCorrect: false }
+                ]
+            },
+            {
+                questionNumber: 8,
+                question: "Os povoados dentro do Quilombo dos Palmares, que formavam a vasta 'República Negra', eram conhecidos pelo nome de:",
+                imageUrl: "",
+                hint: "A palavra é de origem banta e define as pequenas comunidades ou aldeias formadas por escravizados fugidos.",
+                answerOptions: [
+                    { text: "Favelas.", rationale: "Este termo não era usado no contexto do Brasil colonial.", isCorrect: false },
+                    { text: "Mocambos.", rationale: "Mocambos eram os povoados que compunham o grande Quilombo dos Palmares, com Macaco sendo o principal.", isCorrect: true },
+                    { text: "Senzalas.", rationale: "Senzalas eram os alojamentos dos escravizados nas fazendas, o oposto de um mocambo.", isCorrect: false },
+                    { text: "Fazendas.", rationale: "Fazendas eram propriedades agrícolas coloniais.", isCorrect: false }
+                ]
+            },
+            {
+                questionNumber: 9,
+                question: "Após sua morte, a cabeça de Zumbi foi exposta em praça pública em Recife com qual objetivo principal?",
+                imageUrl: "",
+                hint: "Pense na intenção das autoridades coloniais de quebrar o moral dos escravizados e eliminar uma esperança de resistência.",
+                answerOptions: [
+                    { text: "Celebrar a vitória portuguesa.", rationale: "A celebração era secundária; o principal era o ato de intimidação.", isCorrect: false },
+                    { text: "Desmentir o mito de sua imortalidade e intimidar os escravizados.", rationale: "A lenda da imortalidade de Zumbi era forte, e a exposição visava provar sua morte para desencorajar outras fugas e revoltas.", isCorrect: true },
+                    { text: "Servir de aviso aos holandeses.", rationale: "A essa altura, os holandeses já haviam sido expulsos do Nordeste.", isCorrect: false },
+                    { text: "Cumprir um ritual religioso.", rationale: "Foi um ato político e militar de terror, não um ritual.", isCorrect: false }
+                ]
+            },
+            {
+                questionNumber: 10,
+                question: "Além de ser um refúgio, o Quilombo dos Palmares é considerado por historiadores como:",
+                imageUrl: "",
+                hint: "Sua organização e longa duração (quase 100 anos) indicam uma estrutura mais complexa do que um simples local de fuga.",
+                answerOptions: [
+                    { text: "Uma colônia de Portugal.", rationale: "Era uma nação independente e em constante conflito com o domínio português.", isCorrect: false },
+                    { text: "Um mero esconderijo de criminosos.", rationale: "Palmares era uma sociedade organizada, não apenas um esconderijo, e a visão de 'criminoso' era a da coroa portuguesa.", isCorrect: false },
+                    { text: "Uma fazenda de cultivo de subsistência.", rationale: "Embora cultivasse, sua principal característica era a organização política e militar.", isCorrect: false },
+                    { text: "Uma das primeiras repúblicas autônomas e símbolo de soberania negra nas Américas.", rationale: "Palmares funcionou como um estado semi-independente com milhares de habitantes, sendo um farol de liberdade.", isCorrect: true }
+                ]
+            }
+        ];
+
+        // ==========================================================
+        // LÓGICA DO QUIZ
+        // ==========================================================
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null); // Armazena o índice da opção escolhida
+
+        /**
+         * Inicializa o estado do quiz e começa a exibir a primeira questão.
+         */
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-question-area').classList.remove('hidden');
+            document.getElementById('next-button').textContent = 'Próxima Pergunta';
+            document.getElementById('next-button').disabled = true;
+            document.getElementById('hint-button').classList.remove('hidden');
+            document.getElementById('quiz-hint').classList.add('hidden');
+            
+            renderQuestion();
+        }
+        
+        /**
+         * Renderiza a questão atual e suas opções de resposta.
+         */
+        function renderQuestion() {
+            const q = quizData[currentQuestionIndex];
+            
+            document.getElementById('question-number').textContent = `Questão ${q.questionNumber} de ${quizData.length}`;
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('hint-text').textContent = q.hint;
+
+            const optionsContainer = document.getElementById('answer-options');
+            optionsContainer.innerHTML = '';
+            
+            // Oculta/Reseta o estado dos botões de navegação e dica
+            document.getElementById('next-button').disabled = true;
+            document.getElementById('quiz-hint').classList.add('hidden');
+            document.getElementById('hint-button').textContent = 'Mostrar Dica';
+            
+            // Atualiza o texto do botão "Próxima Pergunta" se for a última
+            if (currentQuestionIndex === quizData.length - 1) {
+                document.getElementById('next-button').textContent = 'Finalizar Quiz';
+            } else {
+                document.getElementById('next-button').textContent = 'Próxima Pergunta';
+            }
+
+            // Renderiza as opções
+            q.answerOptions.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'answer-option p-4 bg-[#333333] rounded-lg cursor-pointer text-gray-200 border border-[#333333]';
+                optionDiv.textContent = option.text;
+                optionDiv.onclick = () => selectAnswer(index, optionDiv);
+                
+                // Aplica estado selecionado, se já respondida
+                if (userAnswers[currentQuestionIndex] !== null && userAnswers[currentQuestionIndex] === index) {
+                    optionDiv.classList.add('selected');
+                    // Garante que o botão de próxima pergunta esteja ativo ao voltar
+                    document.getElementById('next-button').disabled = false;
+                }
+
+                optionsContainer.appendChild(optionDiv);
+            });
+
+             // Se a questão já foi respondida, bloqueia a interação
+            if (userAnswers[currentQuestionIndex] !== null) {
+                lockQuestionInteractions();
+            }
+        }
+        
+        /**
+         * Lida com a seleção de uma resposta pelo usuário.
+         * @param {number} selectedIndex - O índice da opção selecionada.
+         * @param {HTMLElement} selectedDiv - O elemento HTML da opção selecionada.
+         */
+        function selectAnswer(selectedIndex, selectedDiv) {
+            // Se a questão já foi respondida, ignora
+            if (userAnswers[currentQuestionIndex] !== null) return;
+
+            userAnswers[currentQuestionIndex] = selectedIndex;
+
+            // Remove a seleção de todas as opções
+            const options = document.querySelectorAll('#answer-options > div');
+            options.forEach(div => div.classList.remove('selected'));
+            
+            // Adiciona a seleção à opção clicada
+            selectedDiv.classList.add('selected');
+            
+            // Ativa o botão de próxima pergunta
+            document.getElementById('next-button').disabled = false;
+            
+            // Bloqueia as interações e mostra o resultado
+            lockQuestionInteractions();
+            showAnswerResult(selectedIndex);
+        }
+
+        /**
+         * Bloqueia a seleção de respostas após a primeira escolha.
+         */
+        function lockQuestionInteractions() {
+            const options = document.querySelectorAll('#answer-options > div');
+            options.forEach(div => div.onclick = null); // Remove o evento de clique
+            document.getElementById('hint-button').classList.add('hidden');
+            document.getElementById('quiz-hint').classList.remove('hidden'); // Mantém a dica visível
+        }
+        
+        /**
+         * Exibe se a resposta selecionada estava correta ou incorreta, e a justificativa.
+         * @param {number} selectedIndex - O índice da opção selecionada.
+         */
+        function showAnswerResult(selectedIndex) {
+            const q = quizData[currentQuestionIndex];
+            const options = document.querySelectorAll('#answer-options > div');
+
+            options.forEach((div, index) => {
+                const optionData = q.answerOptions[index];
+                const rationaleElement = document.createElement('p');
+                rationaleElement.className = 'text-xs mt-1 px-1 py-1 rounded';
+                rationaleElement.textContent = optionData.rationale;
+                
+                if (optionData.isCorrect) {
+                    div.classList.add('correct-answer');
+                    div.classList.remove('selected');
+                    rationaleElement.classList.add('bg-green-700', 'text-green-100');
+                    if (selectedIndex === index) {
+                        score++; // Incrementa o score apenas se for a resposta correta
+                    }
+                } else if (selectedIndex === index) {
+                    div.classList.add('incorrect-answer');
+                    div.classList.remove('selected');
+                    rationaleElement.classList.add('bg-red-700', 'text-red-100');
+                } else {
+                    div.classList.remove('selected'); // Remove seleção de não-escolhidas
+                    // Rationale para incorretas não escolhidas é opcional
+                    rationaleElement.classList.add('bg-gray-700', 'text-gray-300');
+                }
+                
+                div.appendChild(rationaleElement);
+            });
+        }
+
+
+        /**
+         * Navega para a próxima questão ou finaliza o quiz.
+         */
+        function nextQuestion() {
+            if (userAnswers[currentQuestionIndex] === null) return; // Não permite avançar sem resposta
+
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        /**
+         * Exibe a tela de resultados finais.
+         */
+        function showResults() {
+            const resultsDiv = document.getElementById('quiz-results');
+            const questionArea = document.getElementById('quiz-question-area');
+            const scoreText = document.getElementById('score-text');
+            
+            const percentage = (score / quizData.length) * 100;
+
+            questionArea.classList.add('hidden');
+            resultsDiv.classList.remove('hidden');
+
+            scoreText.innerHTML = `Você acertou ${score} de ${quizData.length} perguntas (${percentage.toFixed(0)}%).`;
+        }
+
+        /**
+         * Alterna a visibilidade da dica.
+         */
+        function toggleHint() {
+            const hintDiv = document.getElementById('quiz-hint');
+            const hintButton = document.getElementById('hint-button');
+
+            if (hintDiv.classList.contains('hidden')) {
+                hintDiv.classList.remove('hidden');
+                hintButton.textContent = 'Ocultar Dica';
+            } else {
+                hintDiv.classList.add('hidden');
+                hintButton.textContent = 'Mostrar Dica';
+            }
+        }
+
+        // ==========================================================
+        // LÓGICA DE ABAS E API (Funções existentes)
+        // ==========================================================
+
+        /**
+         * Função principal para interatividade das abas.
+         */
+        function showTab(tabId) {
+            // 1. Oculta todos os conteúdos das abas
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // 2. Remove o destaque de todos os botões
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('active-tab');
+            });
+
+            // 3. Exibe o conteúdo da aba selecionada
+            const selectedContent = document.getElementById(`content-${tabId}`);
+            if (selectedContent) {
+                selectedContent.classList.remove('hidden');
+            }
+
+            // 4. Adiciona o destaque ao botão clicado
+            const selectedButton = document.getElementById(`tab-${tabId}`);
+            if (selectedButton) {
+                selectedButton.classList.add('active-tab');
+            }
+            
+            // Inicia o quiz quando a aba é selecionada
+            if (tabId === 'quiz') {
+                startQuiz();
+            }
+        }
+
+        // Inicializa a página exibindo o primeiro conteúdo
+        document.addEventListener('DOMContentLoaded', () => {
+            showTab('vida');
+        });
+
+        // ==========================================================
+        // FUNÇÕES DA API GEMINI: TEXT-TO-SPEECH (TTS) - NÃO MAIS USADA NA UI
+        // ==========================================================
+
+        /**
+         * Converte base64 para ArrayBuffer.
+         */
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        /**
+         * Cria um cabeçalho WAV e retorna um Blob.
+         */
+        function pcmToWav(pcm16, sampleRate = 24000) {
+            const numChannels = 1;
+            const bitDepth = 16;
+            const bytesPerSample = bitDepth / 8;
+            const blockAlign = numChannels * bytesPerSample;
+            const byteRate = sampleRate * blockAlign;
+            const dataLength = pcm16.length * bytesPerSample;
+            const totalLength = 44 + dataLength;
+
+            const buffer = new ArrayBuffer(totalLength);
+            const view = new DataView(buffer);
+
+            // RIFF chunk
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, totalLength - 8, true); // ChunkSize
+            writeString(view, 8, 'WAVE');
+
+            // FMT chunk
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true); // Subchunk1Size (16 for PCM)
+            view.setUint16(20, 1, true); // AudioFormat (1 for PCM)
+            view.setUint16(22, numChannels, true); // NumChannels
+            view.setUint32(24, sampleRate, true); // SampleRate
+            view.setUint32(28, byteRate, true); // ByteRate
+            view.setUint16(32, blockAlign, true); // BlockAlign
+            view.setUint16(34, bitDepth, true); // BitsPerSample
+
+            // DATA chunk
+            writeString(view, 36, 'data');
+            view.setUint32(40, dataLength, true); // Subchunk2Size
+
+            // PCM Data
+            let offset = 44;
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(offset, pcm16[i], true);
+                offset += 2;
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        /** Helper function for pcmToWav */
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        /**
+         * Chama a API TTS do Gemini para ler a citação (função mantida em caso de uso futuro).
+         */
+        async function readQuote() {
+            // Esta função foi mantida no JS em caso de uso futuro de TTS,
+            // mas não está mais ligada a um botão na UI.
+            console.warn("A funcionalidade TTS foi desabilitada da interface do usuário.");
+            return;
+        }
+
+        // ==========================================================
+        // FUNÇÃO UTILITÁRIA DE REPETIÇÃO COM EXPONENTIAL BACKOFF
+        // ==========================================================
+
+        /**
+         * Executa fetch com retentativas e exponential backoff.
+         */
+        async function fetchWithRetry(url, options, retries = 3) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429) { // 429 é Too Many Requests (lida com backoff)
+                        return response;
+                    }
+                    if (i === retries - 1) throw new Error("Falha na API: Excedido o número de retentativas.");
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                }
+                
+                // Espera com exponential backoff (1s, 2s, 4s...)
+                const delay = Math.pow(2, i) * 1000;
+                await new Promise(resolve => setTimeout(resolve, delay));
+            }
+        }
+
+    </script>
+</body>
+</html>
